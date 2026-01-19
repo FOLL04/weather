@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Météo du jour</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i> Météo du jour
+            </div>
+            <button class="units-toggle" id="unitToggle">
+                <i class="fas fa-exchange-alt"></i> Units: <span id="currentUnit">°C</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <h1 class="greeting">À quoi ressemble le ciel aujourd'hui?</h1>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Rechercher une ville...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown"></div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Chargement des données météo...</p>
+            </div>
+
+            <!-- Search in Progress State -->
+            <div class="search-progress-state" id="searchProgressState">
+                <div class="search-spinner"></div>
+                <p>Recherche en cours...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState">
+                <h2><i class="fas fa-exclamation-triangle"></i>  Une erreur est survenue</h2>
+                <p>Impossible de se connecter au serveur (erreur API). Pardon reessayer dans un instant.</p>
+                <button class="retry-btn" id="retryBtn">
+                    <i class="fas fa-redo"></i> Ressayer
+                </button>
+            </div>
+
+            <!-- Weather Content -->
+            <div class="weather-content" id="weatherContent">
+                <!-- Location and Date -->
+                <div class="location-section">
+                    <h2 id="locationName">Lomé, Togo</h2>
+                    <p id="currentDate">lundi, December 12, 2025</p>
+                </div>
+
+                <!-- Current Weather -->
+                <div class="current-weather-section">
+                    <div class="temperature-display">
+                        <div class="current-temp" id="currentTemp">20°</div>
+                        <div class="weather-icon" id="currentWeatherIcon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Température</div>
+                            <div class="detail-value" id="feelsLike">18°</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Hummidité</div>
+                            <div class="detail-value" id="humidity">46%</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Vent</div>
+                            <div class="detail-value" id="windSpeed">14 km/h</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Précipitation</div>
+                            <div class="detail-value" id="precipitation">0 mm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Forecast -->
+                <section class="forecast-section">
+                    <h3 class="section-title">Prévisions quotidiennes</h3>
+                    <div class="daily-forecast" id="dailyForecast">
+                        <!-- Daily forecast items will be inserted here -->
+                    </div>
+                </section>
+
+                <!-- Hourly Forecast -->
+                <section class="hourly-forecast-section">
+                    <div class="hourly-header">
+                        <h3 class="section-title">Prévisions horaires</h3>
+                        <div class="day-selector" id="daySelector">Today <i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="hourly-forecast" id="hourlyForecast">
+                        <!-- Hourly forecast items will be inserted here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Données météo fournies par <a href="https://open-meteo.com/" target="_blank" class="api-link">Open-Meteo API</a></p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
